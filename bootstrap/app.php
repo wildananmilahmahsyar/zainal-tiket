@@ -11,10 +11,12 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-    $middleware->redirectUsersTo(
-        fn (\Illuminate\Http\Request $request) =>
-            $request->is('admin*') ? '/admin' : '/'
-        );
+        $middleware->trustProxies(at: '*');
+        $middleware->redirectUsersTo(
+            fn (\Illuminate\Http\Request $request) =>
+                $request->is('admin*') ? '/admin' : '/'
+            );
+        
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
