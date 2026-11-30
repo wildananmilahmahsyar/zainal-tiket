@@ -1,0 +1,48 @@
+*.log
+.DS_Store
+.env
+/.env.*
+!/.env.example
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/logs/*
+/storage/app/private/*
+/storage/pail
+/vendor
+
+# Database lokal untuk testing
+/database/*.sqlite
+/database/*.sqlite-*
+
+# Backup lokal
+/backups/
+/database/backups/
+
+# File yang diunggah melalui aplikasi
+/storage/app/public/*
+!/storage/app/public/.gitignore
+
+# Arsip dan dump database di root project
+/*.zip
+/*.sql
+
+/scripts/repair_booking_encryption.php
+/website
+
+Homestead.json
+Homestead.yaml
+Thumbs.db
